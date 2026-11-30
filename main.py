@@ -12,7 +12,7 @@ class Client(commands.Bot):
     def __init__(self):
         super().__init__(command_prefix=commands.when_mentioned_or("v!"), intents=discord.Intents.all())
 
-        self.cogsList = []
+        self.cogsList = ["src.cogs.economyCommandsCog"]
         self.status_messages = [
             {"type": discord.ActivityType.playing, "message": "status 1"},
             {"type": discord.ActivityType.watching, "message": "status 2"},
