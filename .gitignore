@@ -1,5 +1,17 @@
+# Virtual Environment file
 .venv/
+
+# Environment variable file
 .env
+
+# Data folder
 /src/data
+
+# Pycache folders
 /pycache/
 /src/cogs/__pycache__/
+/src/utility/__pycache__/
+/src/config/__pycache__/
+/src/handlers/buttons/__pycache__/
+/src/handlers/modals/__pycache__/
+/src/handlers/views/__pycache__/

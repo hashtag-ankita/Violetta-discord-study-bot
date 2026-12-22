@@ -4,7 +4,6 @@ from discord.ext import commands, tasks
 import time
 import os
 import dotenv
-# import typing
 from asyncio import *
 import random
 
@@ -12,7 +11,7 @@ class Client(commands.Bot):
     def __init__(self):
         super().__init__(command_prefix=commands.when_mentioned_or("v!"), intents=discord.Intents.all())
 
-        self.cogsList = ["src.cogs.economyCommandsCog"]
+        self.cogsList = ["src.cogs.economyCommandsCog", "src.cogs.profileCommandsCog"]
         self.status_messages = [
             {"type": discord.ActivityType.playing, "message": "status 1"},
             {"type": discord.ActivityType.watching, "message": "status 2"},
