@@ -1,5 +1,5 @@
 MAIN_CURRENCY = {
-    "name": "Study Token",
+    "name": "Study Tokens",
     "abbr": "ST",
     "icon": "<:study_token_icon:1577081296910286900>"
 }

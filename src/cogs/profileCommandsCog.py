@@ -3,12 +3,13 @@ from discord import app_commands, User, Interaction
 from discord.ext import commands
 from src.utility.profile_manager import(
     get_user_data,
-    create_profile_embed
+    create_profile_embed,
+    create_user_profile
 )
 from src.handlers.views.profile_view import ProfileView
 
 # Will contain:
-# /create-profile - create a profile for the user
+# /create-profile - create a profile for the user 
 # /profile - view your profile (or someone else's)
 # /edit-profile - edit your profile (nickname, bio, etc.) - will be planned in future
 # /delete-profile - delete your profile (and all associated data) - will be planned in future
@@ -19,6 +20,25 @@ class profileCommandsCog(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
         self.data_file = "src/data/user_data_economy.json"
+
+
+    @app_commands.command(name="create-profile", description="Create your profile to start earning currency")
+    async def create_profile(self, interaction: Interaction, nickname: str = None, bio: str = None):
+        # Check if the user already has a profile
+        user_data = get_user_data(self.data_file, interaction.user.id)
+        if user_data is not None:
+            await interaction.response.send_message("You already have a profile!", ephemeral=True)
+            return
+
+        # Create the user's profile
+        nickname = nickname if nickname else interaction.user.display_name
+        bio = bio if bio else "This user hasn't set a bio yet."
+        profile_created = create_user_profile(self.data_file, interaction.user.id, nickname, bio)
+        if profile_created:
+            await interaction.response.send_message(f"Profile created for {interaction.user.display_name}!", ephemeral=True)
+        else:
+            await interaction.response.send_message("Failed to create profile. Please try again later.", ephemeral=True)
+
 
     @app_commands.command(name="profile", description="View your profile or someone else's")
     async def profile(self, interaction: Interaction, user: User = None):
