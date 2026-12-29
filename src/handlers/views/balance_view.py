@@ -27,7 +27,7 @@ class BalanceView(ui.LayoutView):
                 ui.Section(
                     ui.TextDisplay(
                         f"### Your Wallet\n"
-                        f"## {user_data.get('study_token', 0)} {MAIN_CURRENCY['abbr']}\n"
+                        f"## {user_data.get('study_tokens', 0):,} {MAIN_CURRENCY['abbr']}\n"
                         f"-# {MAIN_CURRENCY['name']}"
                     ),
                     # View your profile button
@@ -42,8 +42,8 @@ class BalanceView(ui.LayoutView):
                 ui.Section(
                     ui.TextDisplay(
                         f"### {user.name}'s Wallet\n"
-                        f"## {user_data.get('study_token', 0)} {MAIN_CURRENCY['abbr']}\n"
-                        f"-# {MAIN_CURRENCY['name']} {MAIN_CURRENCY['icon']}"
+                        f"## {user_data.get('study_tokens', 0):,} {MAIN_CURRENCY['abbr']}\n"
+                        f"-# {MAIN_CURRENCY['name']}"
                     ),
                     # View profile button
                     accessory=ViewProfileButton(
@@ -58,8 +58,8 @@ class BalanceView(ui.LayoutView):
         # Display other currencies and current xp (braincells)
         container.add_item(
             ui.TextDisplay(
-                f"{RARE_CURRENCY['icon']} {user_data.get('gems', 0)} {RARE_CURRENCY['abbr']}\n"
-                f"{XP_CURRENCY['icon']} {user_data.get('braincells', 0)} {XP_CURRENCY['abbr']}"
+                f"{RARE_CURRENCY['icon']} {user_data.get('gems', 0):,} {RARE_CURRENCY['abbr']}\n"
+                f"{XP_CURRENCY['icon']} {user_data.get('braincells', 0):,} {XP_CURRENCY['abbr']}"
             )
         )
 

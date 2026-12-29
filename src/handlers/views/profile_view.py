@@ -13,7 +13,7 @@ from src.handlers.buttons.profile_buttons import (
 
 from src.utility.profile_manager import get_user_data
 
-PROFILE_BANNER_URL = "https://cdn.discordapp.com/attachments/1430293207648043030/1483010857389785170/Untitled_design.gif?ex=6b0f263d&is=6b0dd4bd&hm=fccebbcc3cec277ed62462e5205487adf2f99c405db3cc1a7db0bc8d7e00ab9f&"
+# PROFILE_BANNER_URL = "https://cdn.discordapp.com/attachments/1430293207648043030/1483010857389785170/Untitled_design.gif?ex=6b0f263d&is=6b0dd4bd&hm=fccebbcc3cec277ed62462e5205487adf2f99c405db3cc1a7db0bc8d7e00ab9f&"
 
 
 class ProfileView(ui.LayoutView):
@@ -63,9 +63,9 @@ class ProfileView(ui.LayoutView):
         container.add_item(
             ui.TextDisplay(
                 "**Wallet**\n"
-                f"{MAIN_CURRENCY['icon']} {user_data.get('study_token', 0)} {MAIN_CURRENCY['abbr']}\n"
-                f"{RARE_CURRENCY['icon']} {user_data.get('gems', 0)} {RARE_CURRENCY['abbr']}\n"
-                f"{XP_CURRENCY['icon']} {user_data.get('braincells', 0)} {XP_CURRENCY['abbr']}"
+                f"{MAIN_CURRENCY['icon']} {user_data.get('study_tokens', 0):,} {MAIN_CURRENCY['abbr']}\n"
+                f"{RARE_CURRENCY['icon']} {user_data.get('gems', 0):,} {RARE_CURRENCY['abbr']}\n"
+                f"{XP_CURRENCY['icon']} {user_data.get('braincells', 0):,} {XP_CURRENCY['abbr']}"
             )
         )
 
